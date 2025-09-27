@@ -6,7 +6,6 @@
     border: none;
     outline: none;
     font-family:'Poppins',sans-serif;
-    scroll-behavior:smooth;
 }
 html{
     font-size: 62.5%;
@@ -16,9 +15,8 @@ body{
     width: 1005;
     height:100vh;
     overflow-x: hidden;
-    background-color: black;
-    color:#f2eeee
-    
+    background-color: #faf6f6ef;
+    color:#f2eeee;
 
 }
 header{
@@ -63,7 +61,7 @@ nav a:hover,nav a.active{
 @media(max-width:995px){
     nav{
         position:absolute;
-        display:none;
+        display: none;
         top: 0%;
         right:0;
         width: 40%;

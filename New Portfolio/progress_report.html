@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6-Month Probation Review - Junior AI Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .presentation-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            display: none;
+            padding: 60px 40px;
+            background: white;
+            margin: 20px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: 300;
+        }
+        
+        .slide-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .content-grid {
+            display: grid;
+            gap: 25px;
+            margin: 20px 0;
+        }
+        
+        .content-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+        
+        .content-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .content-item h3 {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-item p, .content-item ul {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        
+        .content-item ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .content-item li {
+            margin: 8px 0;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .tech-tag {
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #e17055;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 18</div>
+    
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-header">
+                <h1 class="slide-title">6-Month Probation Review</h1>
+                <p class="slide-subtitle">Junior AI Engineer (Python) • Journey of Growth & Innovation</p>
+            </div>
+            <div class="slide-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Major Projects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Team Members Trained</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5000</div>
+                        <div class="stat-label">Floorplans Collected</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Walk-in Drives Volunteered</div>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <h3>🚀 From Regression Models to 3D AI Engines</h3>
+                    <p>A comprehensive journey through ML, Computer Vision, NLP, 3D Automation, and Leadership</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: ML Foundations -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🔬 Machine Learning Foundations</h1>
+                <p class="slide-subtitle">Building Core ML Skills with Real Applications</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">📈</span> Power Bill Predictor</h3>
+                        <p><strong>Linear Regression Implementation:</strong></p>
+                        <ul>
+                            <li>Built ML model with dataset training and validation</li>
+                            <li>Implemented CRUD operations for data management</li>
+                            <li>Created visualization dashboard for power consumption insights</li>
+                            <li>Fixed dataset issues and performed logistics regression analysis</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Sanic</span>
+                            <span class="tech-tag">Pandas</span>
+                            <span class="tech-tag">Scikit-learn</span>
+                        </div>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">📱</span> Telecom Churn Prediction</h3>
+                        <p><strong>Logistic Regression Application:</strong></p>
+                        <ul>
+                            <li>Developed churn prediction system for telecom service providers</li>
+                            <li>Predicted customer retention/exit probability</li>
+                            <li>Analyzed customer behavior patterns</li>
+                            <li>Provided actionable insights for business decisions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Invoice Dataset & LLM Research -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🧾 Invoice AI & LLM Research</h1>
+                <p class="slide-subtitle">Large-Scale Dataset Creation & Model Experimentation</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">📊</span> Dataset Collection & Annotation</h3>
+                        <ul>
+                            <li><strong>Collected real world professional invoices</strong> for comprehensive dataset</li>
+                            <li>Performed invoice labeling using <strong>LabelImg</strong> for YOLO training</li>
+                            <li>Quality control and validation of annotations</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🤖</span> LLM Model Exploration</h3>
+                        <p><strong>Benchmarked Multiple Models:</strong></p>
+                        <ul>
+                            <li><strong>Small Models:</strong> RoBERTa, DistilBERT, BERT, Flan-T5</li>
+                            <li><strong>Large Models:</strong> LLaMA 2, LLaMA 3, LLaMA 4</li>
+                            <li>Used Replicate API and HuggingFace integrations</li>
+                            <li>Fine-tuned models for invoice-specific field extraction</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">⚙️</span> Complete Pipeline Development</h3>
+                        <p><strong>End-to-End Workflow:</strong></p>
+                        <p>YOLO Detection → PaddleOCR → LLM Processing → Gemini API → JSON Output</p>
+                        <ul>
+                            <li>Object detection for invoice regions</li>
+                            <li>Text extraction and preprocessing</li>
+                            <li>Key-value pair extraction and structuring</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: IDocs System -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">💼 IDocs - Invoice Extraction Platform</h1>
+                <p class="slide-subtitle">Full-Stack Web Application Development</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🌐</span> Complete Web Application</h3>
+                        <ul>
+                            <li><strong>Frontend:</strong> ReactJS with modern UI/UX</li>
+                            <li><strong>Backend:</strong> FastAPI with robust endpoints</li>
+                            <li><strong>Email Verification:</strong> Resend API integration</li>
+                            <li><strong>Admin Features:</strong> Subscription plan management</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">📤</span> Core Features Implemented</h3>
+                        <ul>
+                            <li>Invoice upload and processing pipeline</li>
+                            <li>Real-time extraction status tracking</li>
+                            <li>JSON output with structured data</li>
+                            <li>User authentication and authorization</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🧪</span> Quality Assurance</h3>
+                        <ul>
+                            <li>End-to-end testing implementation</li>
+                            <li>Performance optimization</li>
+                            <li>Error handling and validation</li>
+                            <li>User acceptance testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Floorplan Research & Processing -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🏗️ Floorplan AI Research</h1>
+                <p class="slide-subtitle">Advanced Computer Vision & 3D Integration</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🔍</span> Research & Exploration</h3>
+                        <ul>
+                            <li><strong>Studied:</strong> Plan2Scene, Unity integration, JPG to Unreal workflows</li>
+                            <li><strong>Investigated:</strong> Inkscape to SVG to 3D model conversion</li>
+                            <li><strong>Analyzed:</strong> Planner5D cleaning and measurement techniques</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🎨</span> Image Processing Pipeline</h3>
+                        <ul>
+                            <li>Floorplan preprocessing and cleaning algorithms</li>
+                            <li>Grayscale conversion and noise removal</li>
+                            <li>Floor splitting and segmentation</li>
+                            <li>Quality assessment (Age/Clarity/Hand-drawn detection)</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🏠</span> Classification & Analysis</h3>
+                        <p><strong>Automated categorization:</strong></p>
+                        <ul>
+                            <li>Building type identification: House, Office, Apartment, Industry</li>
+                            <li>Multi-floor detection with coordinate extraction</li>
+                            <li>Measurement extraction and JSON preprocessing</li>
+                            <li>JsonToJson transformation endpoints</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Asset Management Phase 1 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🎯 Asset Management System v1</h1>
+                <p class="slide-subtitle">Database Integration & Cloud Connectivity</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🗄️</span> Database Architecture</h3>
+                        <ul>
+                            <li><strong>FastAPI endpoints</strong> for vendor management</li>
+                            <li><strong>Vendor-Product relationship</strong> tables</li>
+                            <li><strong>3D assets</strong> metadata management</li>
+                            <li>Streamlit dashboard for admin operations</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">☁️</span> Cloud Integration Workflow</h3>
+                        <p><strong>Automated Pipeline:</strong></p>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                            FastAPI → Local Path → SQL Table Update → Cloud Path → Azure Blob → React Planner
+                        </div>
+                        <ul>
+                            <li>Automatic file synchronization</li>
+                            <li>Azure connectivity and storage</li>
+                            <li>Real-time updates in React Planner</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Asset Management Phase 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🚀 Asset Management System v2</h1>
+                <p class="slide-subtitle">Standalone System & Advanced Features</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🔄</span> System Evolution</h3>
+                        <ul>
+                            <li><strong>Decoupled</strong> from React Planner for better modularity</li>
+                            <li><strong>Standalone architecture</strong> supporting multiple applications</li>
+                            <li>Enhanced scalability and maintenance</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🎨</span> 4K Rendering Integration</h3>
+                        <ul>
+                            <li><strong>Prasanna 4K render endpoints</strong> integration</li>
+                            <li>High-quality asset rendering capabilities</li>
+                            <li>Performance optimization for large assets</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">📚</span> Z_Realty Asset Library</h3>
+                        <p><strong>Took Full Ownership:</strong></p>
+                        <ul>
+                            <li><strong>Texture compression</strong> algorithms</li>
+                            <li><strong>MTL file modification</strong> and optimization</li>
+                            <li><strong>Azure Blob storage</strong> automation</li>
+                            <li>Asset, texture, and category library management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Annotation & Training -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">📝 Annotation Workflow & Team Leadership</h1>
+                <p class="slide-subtitle">Tool Development & Team Training</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🛠️</span> Tool Evolution Journey</h3>
+                        <ul>
+                            <li><strong>Started:</strong> LabelImg for basic annotation</li>
+                            <li><strong>Upgraded:</strong> XAnyLabeling for auto-annotation features</li>
+                            <li><strong>Customized:</strong> Bypassed model tab for file-wise and folder-wise automation</li>
+                            <li><strong>Researched:</strong> Label Studio for web-based solution</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🎯</span> Zlendo Studio Development</h3>
+                        <p><strong>Custom Tool Creation (10AM-10PM dedication):</strong></p>
+                        <ul>
+                            <li>Converted Label Studio into <strong>Zlendo Studio</strong></li>
+                            <li>Server-hostable backend with integrated AI models</li>
+                            <li>Customizable workflow aligned with company needs</li>
+                            <li>Full-stack suite development and deployment</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">👥</span> Team Leadership</h3>
+                        <ul>
+                            <li><strong>Trained 5 junior annotators</strong> on the complete workflow</li>
+                            <li>Developed annotation standards and best practices</li>
+                            <li>Fixed door detection issues using MaskRCNN reference</li>
+                            <li>Managed 3-4 weeks of intensive annotation cycles</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Walk-in Leadership -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🤝 Walk-in Drive Leadership</h1>
+                <p class="slide-subtitle">Recruitment & Organizational Excellence</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🎯</span> Leadership Recognition</h3>
+                        <ul>
+                            <li><strong>Volunteered for 2 company walk-in drives</strong></li>
+                            <li><strong>Top contributor</strong> recognition during recruitment drives</li>
+                            <li>Demonstrated initiative and leadership beyond core responsibilities</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">⚖️</span> Operational Management</h3>
+                        <ul>
+                            <li><strong>Candidate Management:</strong> Organized candidate flow and scheduling</li>
+                            <li><strong>Interviewer Alignment:</strong> Coordinated interviewer assignments</li>
+                            <li><strong>Process Optimization:</strong> Solved mismatches between candidate turnout and interview capacity</li>
+                            <li><strong>Stakeholder Communication:</strong> Maintained clear communication across teams</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Room Inspiration Engine -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🏠 3D Room Inspiration Engine</h1>
+                <p class="slide-subtitle">Default Room Pipeline & AI-Driven 3D Generation</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🔬</span> Initial Experimentation</h3>
+                        <ul>
+                            <li><strong>YOLO Detection:</strong> Object detection and asset replacement attempts</li>
+                            <li><strong>ComfyUI + Stable Diffusion:</strong> Tested but not effective for requirements</li>
+                            <li><strong>PolyDiffusion:</strong> Explored but didn't meet expectations</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🎨</span> Measure 1st </h3>
+                        <p><strong>Successful Implementation:</strong></p>
+                        <ul>
+                            <li>Generated automated <strong>hotspots</strong> on room images</li>
+                            <li>Applied <strong>texture changes</strong> dynamically</li>
+                            <li>Completed <strong>default room textures</strong> with accurate measurements</li>
+                            <li>Next step to build scalable pipeline for multiple room types</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🖥️</span> Deployment & Infrastructure</h3>
+                        <ul>
+                            <li><strong>New GPU Server:</strong> Deployed 3D Inspiration Engine</li>
+                            <li>Performance testing and optimization</li>
+                            <li>Fixed GPU-related processing issues in Measure 1st</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Blender Industrial Automation -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🏭 Industrial 3D Automation</h1>
+                <p class="slide-subtitle">Large-Scale Environment Generation</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🔧</span> Blender Script Development</h3>
+                        <ul>
+                            <li>Developed <strong>Python Blender scripts</strong> for industrial area automation</li>
+                            <li>Based on <strong>"Cornerstone" documentation</strong> (Bala's specifications)</li>
+                            <li>Automated large-scale <strong>3D industrial environment</strong> generation</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🏗️</span> Industrial Applications</h3>
+                        <ul>
+                            <li><strong>Scalable Architecture:</strong> Handles complex industrial layouts</li>
+                            <li><strong>Parametric Design:</strong> Configurable based on requirements</li>
+                            <li><strong>Automated Workflows:</strong> Reduced manual 3D modeling time</li>
+                            <li><strong>Quality Standards:</strong> Maintained professional 3D output</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Z_Realty Integration -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🏡 Z_Realty Integration</h1>
+                <p class="slide-subtitle">Real-time 3D Room Features & Advanced CV</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">⚡</span> Real-time Implementation</h3>
+                        <ul>
+                            <li><strong>Room Inspiration features</strong> integrated into Z_Realty platform</li>
+                            <li><strong>Real-time dimensions</strong> processing and visualization</li>
+                            <li>Live updates and interactive 3D experiences</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">👁️</span> Computer Vision Enhancement</h3>
+                        <ul>
+                            <li><strong>Shape Detection:</strong> CV experiments with Shapely and hybrid engines</li>
+                            <li><strong>Bedroom Pipeline:</strong> Fine-tuned for optimal space utilization</li>
+                            <li><strong> Tried for LLM Integration:</strong> Gemini for JSON-based asset changes(Not worked) .Decided to develop Rules based Engine</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🔧</span> Technical Problem Solving</h3>
+                        <ul>
+                            <li><strong>Anchor Placement:</strong> Fixed positioning issues in bedrooms</li>
+                            <li><strong>Dynamic Space Filling:</strong> Implemented intelligent asset placement</li>
+                            <li><strong>Asset Rotation Issues:</strong> Solved React Planner rendering problems</li>
+                            <li><strong>Azure Pipeline:</strong> Streamlined asset pushing to cloud storage</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Leadership & Ownership -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">👨‍💼 Leadership & Technical Ownership</h1>
+                <p class="slide-subtitle">Taking Initiative Beyond Core Responsibilities</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🎯</span> End-to-End Project Ownership</h3>
+                        <ul>
+                            <li><strong>Zlendo Studio:</strong> Complete customization and deployment</li>
+                            <li><strong>Invoice Datasets:</strong> From collection to production-ready models</li>
+                            <li><strong>Floorplan Annotations:</strong> Standardized workflow development</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🌉</span> Cross-Team Collaboration</h3>
+                        <ul>
+                            <li><strong>Bridge Role:</strong> Connected AI research with application development teams</li>
+                            <li><strong>Technical Mentoring:</strong> Guided 5 junior annotators</li>
+                            <li><strong>Knowledge Transfer:</strong> Documented processes and best practices</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">💡</span> Innovation & Problem Solving</h3>
+                        <ul>
+                            <li><strong>Technical Capacity:</strong> Proved capabilities through unique solutions</li>
+                            <li><strong>Initiative Taking:</strong> Volunteered for challenging projects</li>
+                            <li><strong>Quality Focus:</strong> Maintained high standards across all deliverables</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Technical Skills Portfolio -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">💻 Technical Skills Mastery</h1>
+                <p class="slide-subtitle">Comprehensive Technology Stack Development</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🤖</span> Machine Learning & AI</h3>
+                        <ul>
+                            <li><strong>Classical ML:</strong> Linear/Logistic Regression, Model Training</li>
+                            <li><strong>Computer Vision:</strong> YOLO, Object Detection, Image Processing</li>
+                            <li><strong>NLP & LLMs:</strong> RoBERTa, BERT, LLaMA series, Gemini API</li>
+                            <li><strong>OCR:</strong> PaddleOCR integration and optimization</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🎨</span> 3D & Visualization</h3>
+                        <ul>
+                            <li><strong>3D Automation:</strong> Blender Python scripting</li>
+                            <li><strong>Asset Management:</strong> Texture compression, MTL modification</li>
+                            <li><strong>Rendering:</strong> 4K render pipelines</li>
+                            <li><strong>Cloud Integration:</strong> Azure Blob Storage automation</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🌐</span> Full-Stack Development</h3>
+                        <ul>
+                            <li><strong>Backend:</strong> FastAPI, Python, Database Management</li>
+                            <li><strong>Frontend:</strong> ReactJS, Streamlit, Gradio</li>
+                            <li><strong>APIs:</strong> RESTful services, Third-party integrations</li>
+                            <li><strong>DevOps:</strong> Server deployment, GPU optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Problem-Solving Excellence -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🔧 Technical Challenges Overcome</h1>
+                <p class="slide-subtitle">Critical Problem-Solving & Innovation</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">⚡</span> Performance Optimization</h3>
+                        <ul>
+                            <li><strong>GPU OOM Errors:</strong> Resolved memory issues during YOLO training</li>
+                            <li><strong>Server Performance:</strong> Optimized 3D rendering on new GPU infrastructure</li>
+                            <li><strong>Database Efficiency:</strong> Fixed MySQL and authentication bottlenecks</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🎯</span> Accuracy & Quality Issues</h3>
+                        <ul>
+                            <li><strong>Invoice Extraction:</strong> Solved field extraction inconsistencies</li>
+                            <li><strong>Asset Positioning:</strong> Fixed rotation and placement issues in Blender</li>
+                            <li><strong>Annotation Standards:</strong> Standardized floorplan annotation workflows</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">🔄</span> System Integration</h3>
+                        <ul>
+                            <li><strong>React Planner Issues:</strong> Resolved asset rendering variations</li>
+                            <li><strong>Cloud Sync:</strong> Automated Azure storage pipeline</li>
+                            <li><strong>API Integration:</strong> Seamless third-party service connections</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Impact & Achievements -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🏆 Key Achievements & Impact</h1>
+                <p class="slide-subtitle">Measurable Contributions & Value Creation</p>
+            </div>
+            <div class="slide-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Complete Systems Built</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">LLM Models Evaluated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Major Pipelines Automated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Project Completion Rate</div>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🚀</span> Innovation Leadership</h3>
+                        <ul>
+                            <li>Created <strong>industry-first Zlendo Studio</strong> annotation platform</li>
+                            <li>Developed <strong>automated 3D room inspiration</strong> engine</li>
+                            <li>Built <strong>scalable asset management</strong> infrastructure</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">📈</span> Business Value</h3>
+                        <ul>
+                            <li><strong>Time Savings:</strong> Automated manual annotation processes</li>
+                            <li><strong>Quality Improvement:</strong> Standardized annotation and asset workflows</li>
+                            <li><strong>Scalability:</strong> Built systems supporting multiple product lines</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Future Roadmap -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">🔮 Strategic Next Steps</h1>
+                <p class="slide-subtitle">Continuous Growth & Innovation Pipeline</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🔄</span> Automation & Efficiency</h3>
+                        <ul>
+                            <li><strong>Feedback Loops:</strong> Automate retraining based on annotation feedback</li>
+                            <li><strong>Pipeline Optimization:</strong> Enhance Blender rendering performance</li>
+                            <li><strong>Quality Assurance:</strong> Implement automated testing frameworks</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">📊</span> Scale & Expansion</h3>
+                        <ul>
+                            <li><strong>Multi-Room Support:</strong> Scale Room Inspiration to all room types</li>
+                            <li><strong>Production Deployment:</strong> End-to-end platform on production servers</li>
+                            <li><strong>Performance Monitoring:</strong> Real-time system health tracking</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">👥</span> Team Development</h3>
+                        <ul>
+                            <li><strong>Mentorship Program:</strong> Continue training junior team members</li>
+                            <li><strong>Knowledge Sharing:</strong> Regular technical workshops and documentation</li>
+                            <li><strong>Innovation Culture:</strong> Foster experimental approach to problem-solving</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Summary -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">✨ Journey Summary</h1>
+                <p class="slide-subtitle">From Junior Developer to Technical Leader</p>
+            </div>
+            <div class="slide-content">
+                <div class="highlight">
+                    <h3>🚀 Complete Transformation Journey</h3>
+                    <p><strong>Regression Models → Invoice AI → 3D Automation → Room Inspiration → Technical Leadership</strong></p>
+                </div>
+                <div class="content-grid">
+                    <div class="content-item">
+                        <h3><span class="icon">🎯</span> Core Achievements</h3>
+                        <ul>
+                            <li>Built <strong>4 complete end-to-end systems</strong></li>
+                            <li>Mastered <strong>AI, ML, CV, 3D, and Full-Stack</strong> technologies</li>
+                            <li>Demonstrated <strong>leadership and mentoring</strong> capabilities</li>
+                            <li>Proved <strong>innovation and problem-solving</strong> excellence</li>
+                        </ul>
+                    </div>
+                    <div class="content-item">
+                        <h3><span class="icon">💡</span> Growth Trajectory</h3>
+                        <ul>
+                            <li><strong>Technical Mastery:</strong> From basic ML to complex 3D AI systems</li>
+                            <li><strong>Ownership:</strong> From assigned tasks to project leadership</li>
+                            <li><strong>Impact:</strong> From individual contributor to team enabler</li>
+                            <li><strong>Innovation:</strong> From following procedures to creating solutions</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <h3>🌟 Ready for Next Level</h3>
+                    <p>Proven technical excellence, leadership capabilities, and innovation mindset position me for advanced responsibilities and continued growth within the organization.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = n;
+            
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            
+            slides[currentSlide].classList.add('active');
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+            
+            // Update slide counter
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Update progress bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // Add smooth scrolling animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideIn 0.6s ease-out';
+                    }
+                });
+            });
+
+            slides.forEach(slide => {
+                observer.observe(slide);
+            });
+        });
+    </script>
+</body>
+</html>
