@@ -540,7 +540,7 @@ ul {
 /* Skills Section */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 2rem;
 }
 
@@ -597,7 +597,7 @@ ul {
 /* Projects Section */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
     gap: 2.5rem;
 }
 
@@ -698,7 +698,7 @@ ul {
 /* Certifications & Achievements */
 .certs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 2rem;
 }
 
@@ -965,3 +965,16 @@ textarea.form-control {
 }
 @keyframes typing-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .typing-cursor { animation: none; } }
+
+/* Responsiveness: let grid children shrink instead of forcing the page wider than the screen */
+.hero-container > *, .about-grid > *, .contact-grid > *, .skills-grid > *, .projects-grid > *, .certs-grid > *, .timeline-content { min-width: 0; }
+.skill-tag, .project-tech span, .trait-tag { max-width: 100%; }
+@media (max-width: 480px) {
+    .hero-btns { flex-wrap: wrap; }
+    .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .timeline-item { padding-left: 60px; }
+}
+
+/* Scroll-in animations (AOS fade-left / fade-right) start off-screen; clip them so they never widen the page */
+html, body { overflow-x: hidden; max-width: 100%; }
+header, section, footer { overflow-x: clip; }
