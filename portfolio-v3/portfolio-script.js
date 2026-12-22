@@ -86,14 +86,14 @@ if (contactForm) {
     });
 }
 
-// Earlier projects are hidden until the visitor asks for them
-const toggleOld = document.getElementById('toggleOldProjects');
-const oldProjects = document.getElementById('oldProjects');
-if (toggleOld && oldProjects) {
-    toggleOld.addEventListener('click', () => {
-        const show = oldProjects.hasAttribute('hidden');
-        oldProjects.toggleAttribute('hidden', !show);
-        toggleOld.setAttribute('aria-expanded', String(show));
-        toggleOld.querySelector('span').textContent = show ? 'Hide earlier projects' : 'Show earlier projects';
+// Earlier skills / projects are hidden until the visitor asks for them
+document.querySelectorAll('.toggle-hidden').forEach(btn => {
+    const target = document.getElementById(btn.dataset.target);
+    if (!target) return;
+    btn.addEventListener('click', () => {
+        const show = target.hasAttribute('hidden');
+        target.toggleAttribute('hidden', !show);
+        btn.setAttribute('aria-expanded', String(show));
+        btn.querySelector('span').textContent = show ? btn.dataset.hide : btn.dataset.show;
     });
-}
+});
