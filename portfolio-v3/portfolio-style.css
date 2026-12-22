@@ -940,3 +940,13 @@ textarea.form-control {
 .skills-old { margin-top: 2.5rem; }
 .form-success-msg.error { background: rgba(239, 68, 68, 0.1); border-color: #ef4444; color: #f87171; }
 .form-control[disabled], .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+/* Profile photo (hero) */
+.profile-photo { display: flex; justify-content: center; margin-bottom: 1.75rem; }
+.profile-photo img {
+    width: 200px; height: 200px; border-radius: 50%;
+    object-fit: cover; object-position: 50% 12%;
+    border: 4px solid var(--primary);
+    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.15), 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 600px) { .profile-photo img { width: 150px; height: 150px; } }
