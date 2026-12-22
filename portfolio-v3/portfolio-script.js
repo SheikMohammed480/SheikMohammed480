@@ -48,7 +48,8 @@ window.addEventListener('scroll', () => {
 });
 
 // Contact form: posts to a Google Apps Script web app that appends a row to a Google Sheet
-// (columns: name, email, message, timestamp). The subject is added to the start of the message.
+// (Timestamp, Name, Email, Subject, Message). The web app URL lives in the form's data-endpoint attribute.
+// Setup: see contact-form/apps-script.gs in the repository.
 const contactForm = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
 
@@ -61,27 +62,29 @@ function showFormStatus(ok, html) {
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const endpoint = (contactForm.dataset.endpoint || '').trim();
         const submitBtn = contactForm.querySelector('button[type="submit"]');
         const name = contactForm.elements['name'].value.trim();
-        const subject = contactForm.elements['subject'].value.trim();
+        const fallback = '<i class="fas fa-triangle-exclamation"></i> Could not send the message. Please email me directly at <a href="mailto:sheikmohammed480@gmail.com">sheikmohammed480@gmail.com</a>.';
 
-        const data = new FormData();
-        data.append('name', name);
-        data.append('email', contactForm.elements['email'].value.trim());
-        data.append('message', (subject ? '[' + subject + '] ' : '') + contactForm.elements['message'].value.trim());
-
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(endpoint)) {
+            showFormStatus(false, fallback);          // endpoint not configured yet
+            return;
+        }
+        const data = new FormData(contactForm);       // name, email, subject, message, website (honeypot)
         submitBtn.disabled = true;
         showFormStatus(true, '<i class="fas fa-spinner fa-spin"></i> Sending...');
         try {
-            const res = await fetch(contactForm.action, { method: 'POST', body: data });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const res = await fetch(endpoint, { method: 'POST', body: data });
+            const out = await res.json();
+            if (!res.ok || out.result !== 'success') throw new Error(out.error || 'Request failed');
             showFormStatus(true, '<i class="fas fa-check-circle"></i> Thank you, ' + name.replace(/</g, '&lt;') + '! Your message has been sent. I will get back to you soon.');
             contactForm.reset();
         } catch (err) {
-            showFormStatus(false, '<i class="fas fa-triangle-exclamation"></i> Could not send the message. Please email me directly at sheikmohammed480@gmail.com.');
+            showFormStatus(false, fallback);
         } finally {
             submitBtn.disabled = false;
-            setTimeout(() => { formSuccess.style.display = 'none'; }, 8000);
+            setTimeout(() => { formSuccess.style.display = 'none'; }, 9000);
         }
     });
 }
