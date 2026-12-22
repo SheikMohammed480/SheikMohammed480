@@ -951,3 +951,17 @@ textarea.form-control {
     box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.12), 0 0 50px rgba(99, 102, 241, 0.22), 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 @media (max-width: 600px) { .hero-photo img { max-width: 200px; } }
+
+/* Hero typing effect */
+.typing-line {
+    font-family: 'Fira Code', monospace; font-size: 1.15rem; font-weight: 500;
+    color: var(--accent); margin: 0 0 1rem; min-height: 1.9rem;
+    display: flex; flex-wrap: wrap; align-items: center;
+}
+.typing-prefix { color: var(--text-muted); white-space: pre; }
+.typing-cursor {
+    display: inline-block; width: 2px; height: 1.2em; margin-left: 3px;
+    background: var(--accent); animation: typing-blink 1s steps(1) infinite;
+}
+@keyframes typing-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .typing-cursor { animation: none; } }

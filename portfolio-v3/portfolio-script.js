@@ -97,3 +97,31 @@ document.querySelectorAll('.toggle-hidden').forEach(btn => {
         btn.querySelector('span').textContent = show ? btn.dataset.hide : btn.dataset.show;
     });
 });
+
+// Typing effect in the hero: types a phrase, pauses, deletes it, then moves to the next
+(function () {
+    const el = document.getElementById('typed');
+    if (!el) return;
+    const phrases = [
+        'computer vision apps',
+        'RAG document intelligence',
+        'autonomous AI agents',
+        'ML models that ship to production'
+    ];
+    // Respect "reduce motion": show one static phrase instead of animating
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = phrases[0];
+        return;
+    }
+    let p = 0, i = 0, deleting = false;
+    function tick() {
+        const full = phrases[p];
+        i += deleting ? -1 : 1;
+        el.textContent = full.slice(0, i);
+        let delay = deleting ? 35 : 70;
+        if (!deleting && i === full.length) { deleting = true; delay = 1600; }
+        else if (deleting && i === 0) { deleting = false; p = (p + 1) % phrases.length; delay = 400; }
+        setTimeout(tick, delay);
+    }
+    tick();
+})();
