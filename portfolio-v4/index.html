@@ -10,12 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#top">AI Engineer</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch to light theme" title="Switch theme"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></button>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav id="nav">
       <a href="#work">What I do</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
@@ -50,9 +52,11 @@
       <b>SM</b>
     </div>
     <p class="open"><i></i> Open to<br>opportunities</p>
-    <ul class="stats"><li><strong>1.5+</strong><span>Years experience</span></li><li><strong>4</strong><span>Live AI projects</span></li><li><strong>8.8</strong><span>B.E. CGPA / 10</span></li><li><strong>20+</strong><span>Technologies</span></li></ul>
+    <ul class="stats"><li><strong data-count="1.5+">1.5+</strong><span>Years experience</span></li><li><strong data-count="4">4</strong><span>Live AI projects</span></li><li><strong data-count="8.8">8.8</strong><span>B.E. CGPA / 10</span></li><li><strong data-count="20+">20+</strong><span>Technologies</span></li></ul>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div><span>Computer Vision</span><b>&#10022;</b><span>RAG</span><b>&#10022;</b><span>LLMs</span><b>&#10022;</b><span>AI Agents</span><b>&#10022;</b><span>YOLOv8</span><b>&#10022;</b><span>FastAPI</span><b>&#10022;</b><span>Docker</span><b>&#10022;</b><span>Machine Learning</span><b>&#10022;</b><span>Computer Vision</span><b>&#10022;</b><span>RAG</span><b>&#10022;</b><span>LLMs</span><b>&#10022;</b><span>AI Agents</span><b>&#10022;</b><span>YOLOv8</span><b>&#10022;</b><span>FastAPI</span><b>&#10022;</b><span>Docker</span><b>&#10022;</b><span>Machine Learning</span><b>&#10022;</b></div></div>
 
 <section id="work" class="block">
   <div class="wrap services">
@@ -72,25 +76,25 @@
     <div class="head"><h2>Featured Projects</h2><a href="https://github.com/SheikMohammed480?tab=repositories" target="_blank" rel="noopener">View all on GitHub <i class="fa-solid fa-arrow-right"></i></a></div>
     <div class="projects">
       <article class="project reveal">
-        <a class="shot" href="https://ai-floorplan-analyzer.onrender.com/" target="_blank" rel="noopener"><span class="num">01</span><img src="img/floorplan.webp" alt="AI Floorplan Analyzer screenshot" loading="lazy" width="800" height="500"></a>
+        <div class="ptop"><i class="fa-solid fa-drafting-compass"></i><span class="num">01</span></div>
         <div class="meta"><h3>AI Floorplan Analyzer</h3><small>Computer Vision &middot; YOLOv8, OpenCV, FastAPI</small><p>Turns a floorplan image into rooms, areas, doors, windows and a connection graph.</p>
           <div class="links"><a href="https://ai-floorplan-analyzer.onrender.com/" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/SheikMohammed480/ai-floorplan-analyzer" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
         </div>
       </article>
       <article class="project reveal">
-        <a class="shot" href="https://apex-autonomous-engineer.onrender.com/" target="_blank" rel="noopener"><span class="num">02</span><img src="img/apex.webp" alt="Apex Agent screenshot" loading="lazy" width="800" height="500"></a>
+        <div class="ptop"><i class="fa-solid fa-robot"></i><span class="num">02</span></div>
         <div class="meta"><h3>Apex Agent</h3><small>Autonomous Agent &middot; ReAct, Gemini, Groq, Ollama</small><p>An AI developer that reads a workspace, runs commands, writes files and checks the result.</p>
           <div class="links"><a href="https://apex-autonomous-engineer.onrender.com/" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/SheikMohammed480/apex-autonomous-engineer" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
         </div>
       </article>
       <article class="project reveal">
-        <a class="shot" href="https://doculens-enterprise-rag.onrender.com/" target="_blank" rel="noopener"><span class="num">03</span><img src="img/doculens.webp" alt="DocuLens screenshot" loading="lazy" width="800" height="500"></a>
+        <div class="ptop"><i class="fa-solid fa-file-contract"></i><span class="num">03</span></div>
         <div class="meta"><h3>DocuLens</h3><small>Enterprise RAG &middot; pgvector, Qwen 2.5, BGE</small><p>Cited answers from contracts and invoices, and flags where an invoice disagrees with its agreement.</p>
           <div class="links"><a href="https://doculens-enterprise-rag.onrender.com/" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/SheikMohammed480/Doculens" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
         </div>
       </article>
       <article class="project reveal">
-        <a class="shot" href="https://sheik11111-telco-churn-studio.hf.space/" target="_blank" rel="noopener"><span class="num">04</span><img src="img/telco.webp" alt="Telco Churn Studio screenshot" loading="lazy" width="800" height="500"></a>
+        <div class="ptop"><i class="fa-solid fa-chart-line"></i><span class="num">04</span></div>
         <div class="meta"><h3>Telco Churn Studio</h3><small>Machine Learning &middot; scikit-learn, SMOTE, Gradio</small><p>Predicts which telecom customers are likely to leave, with a risk tier. ROC-AUC 0.828.</p>
           <div class="links"><a href="https://sheik11111-telco-churn-studio.hf.space/" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/SheikMohammed480/telco-churn-studio" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
         </div>

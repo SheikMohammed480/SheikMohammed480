@@ -16,8 +16,51 @@ if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
     }), { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => { el.classList.add('wait'); io.observe(el); });
+    document.querySelectorAll('.reveal').forEach(el => {
+        el.style.transitionDelay = ([...el.parentElement.children].indexOf(el) % 5) * 90 + 'ms';   // stagger siblings
+        el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
+        el.classList.add('wait'); io.observe(el);
+    });
 }
+
+// Dark / light theme, remembered between visits
+const themeBtn = document.getElementById('theme');
+const root = document.documentElement;
+function labelTheme() {
+    themeBtn.setAttribute('aria-label', 'Switch to ' + (root.dataset.theme === 'light' ? 'dark' : 'light') + ' theme');
+}
+themeBtn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* private mode */ }
+    labelTheme();
+});
+labelTheme();
+
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Stats count up once when they come into view
+if (!still && 'IntersectionObserver' in window) {
+    const counter = new IntersectionObserver(entries => entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        counter.unobserve(en.target);
+        const el = en.target, final = el.dataset.count;
+        const target = parseFloat(final), suffix = final.replace(/^[0-9.]+/, '');
+        const decimals = final.includes('.') ? 1 : 0, start = performance.now();
+        (function step(now) {
+            const p = Math.min(Math.max((now - start) / 1400, 0), 1);
+            el.textContent = p < 1 ? (target * (1 - Math.pow(1 - p, 3))).toFixed(decimals) + suffix : final;
+            if (p < 1) requestAnimationFrame(step);
+        })(start);
+    }));
+    document.querySelectorAll('[data-count]').forEach(el => counter.observe(el));
+}
+
+// Reading progress line under the top bar
+const bar = document.querySelector('.topbar');
+addEventListener('scroll', () => {
+    const max = root.scrollHeight - innerHeight;
+    bar.style.setProperty('--read', max > 0 ? Math.min(scrollY / max, 1) : 0);
+}, { passive: true });
 
 // Contact form: posts to a Google Apps Script web app that appends a row to a Google Sheet
 // (Timestamp, Name, Email, Subject, Message). The web app URL lives in the form's data-endpoint attribute.
