@@ -1,0 +1,4 @@
+# Netlify: serve the current portfolio folder
+[build]
+  publish = "portfolio-v4"
+  command = ""
