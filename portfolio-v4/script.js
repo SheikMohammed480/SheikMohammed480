@@ -62,6 +62,17 @@ addEventListener('scroll', () => {
     bar.style.setProperty('--read', max > 0 ? Math.min(scrollY / max, 1) : 0);
 }, { passive: true });
 
+// Photo area follows the mouse a little (desktop only)
+const hero = document.querySelector('.hero');
+if (!still && window.matchMedia('(hover: hover)').matches) {
+    hero.addEventListener('mousemove', e => {
+        const b = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((e.clientX - b.left) / b.width - .5).toFixed(3));
+        hero.style.setProperty('--my', ((e.clientY - b.top) / b.height - .5).toFixed(3));
+    });
+    hero.addEventListener('mouseleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+}
+
 // Contact form: posts to a Google Apps Script web app that appends a row to a Google Sheet
 // (Timestamp, Name, Email, Subject, Message). The web app URL lives in the form's data-endpoint attribute.
 // Setup: see contact-form/apps-script.gs in the repository.
