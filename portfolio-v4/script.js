@@ -44,11 +44,12 @@ if (!still && 'IntersectionObserver' in window) {
         if (!en.isIntersecting) return;
         counter.unobserve(en.target);
         const el = en.target, final = el.dataset.count;
-        const target = parseFloat(final), suffix = final.replace(/^[0-9.]+/, '');
+        const [, prefix, num, suffix] = final.match(/^([^0-9]*)([0-9.]+)(.*)$/);
+        const target = parseFloat(num);
         const decimals = final.includes('.') ? 1 : 0, start = performance.now();
         (function step(now) {
             const p = Math.min(Math.max((now - start) / 1400, 0), 1);
-            el.textContent = p < 1 ? (target * (1 - Math.pow(1 - p, 3))).toFixed(decimals) + suffix : final;
+            el.textContent = p < 1 ? prefix + (target * (1 - Math.pow(1 - p, 3))).toFixed(decimals) + suffix : final;
             if (p < 1) requestAnimationFrame(step);
         })(start);
     }));
